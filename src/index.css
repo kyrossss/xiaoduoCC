@@ -1,0 +1,505 @@
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* --- 小哆CC v10 "冷墨仪表" palette — cool blue-black / jade-cyan-gold-cinnabar --- */
+    --background: 210 22% 96%;
+    --foreground: 217 18% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 18% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 217 18% 9%;
+    --primary: 167 84% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 19% 93%;
+    --secondary-foreground: 217 18% 9%;
+    --muted: 214 19% 93%;
+    --muted-foreground: 217 11% 40%;
+    --accent: 214 19% 90%;
+    --accent-foreground: 217 18% 9%;
+    --destructive: 10 65% 54%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 15% 85%;
+    --input: 214 15% 85%;
+    --ring: 167 84% 36%;
+    --radius: 14px;
+
+    /* Four-way semantic accent system (jade / cyan / gold / cinnabar) */
+    --jade: 167 84% 36%;
+    --cyan: 195 86% 40%;
+    --gold: 39 66% 42%;
+    --cinnabar: 10 65% 54%;
+
+    --sidebar-background: 210 22% 97%;
+    --sidebar-foreground: 217 18% 9%;
+    --sidebar-primary: 167 84% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 167 40% 92%;
+    --sidebar-accent-foreground: 217 18% 9%;
+    --sidebar-border: 214 15% 85%;
+    --sidebar-ring: 167 84% 36%;
+
+    --accent-color: 167 84% 36%;
+    --tooltip: 217 18% 9%;
+    --tooltip-foreground: 0 0% 100%;
+    --heatmap-color: #0FA888;
+    --heatmap-empty: hsl(214 19% 93% / 0.6);
+    --shadow-card: 0 1px 2px rgba(15, 20, 26, 0.04), 0 12px 32px -20px rgba(15, 20, 26, 0.16);
+
+    /* Magic UI RainbowButton */
+    --color-1: hsl(0 100% 63%);
+    --color-2: hsl(270 100% 63%);
+    --color-3: hsl(210 100% 63%);
+    --color-4: hsl(195 100% 63%);
+    --color-5: hsl(90 100% 63%);
+  }
+
+  .dark {
+    /* 冷墨黑 (cool blue-black) base — never warm/brown-tinted */
+    --background: 220 23% 5%;
+    --foreground: 217 27% 94%;
+    --card: 218 21% 10%;
+    --card-foreground: 217 27% 94%;
+    --popover: 218 21% 10%;
+    --popover-foreground: 217 27% 94%;
+    --primary: 167 69% 52%;
+    --primary-foreground: 220 23% 5%;
+    --secondary: 216 24% 8%;
+    --secondary-foreground: 217 27% 94%;
+    --muted: 216 24% 8%;
+    --muted-foreground: 219 11% 58%;
+    --accent: 217 20% 13%;
+    --accent-foreground: 217 27% 94%;
+    --destructive: 11 85% 65%;
+    --destructive-foreground: 220 23% 5%;
+    --border: 217 20% 16%;
+    --input: 217 20% 16%;
+    --ring: 167 69% 52%;
+
+    /* Four-way semantic accent system, re-calibrated for the cool background:
+       jade/cyan hues desaturated slightly (already cool, would clash if too hot);
+       gold/cinnabar hues dialed back in brightness (warm hues read "overexposed"
+       on a cool bg otherwise). Hue angles kept far apart (167/198/39/11) so the
+       four states stay legible together. */
+    --jade: 167 69% 52%;
+    --cyan: 198 100% 65%;
+    --gold: 39 81% 66%;
+    --cinnabar: 11 85% 65%;
+
+    --sidebar-background: 220 25% 4%;
+    --sidebar-foreground: 217 27% 94%;
+    --sidebar-primary: 167 69% 52%;
+    --sidebar-primary-foreground: 220 23% 5%;
+    --sidebar-accent: 167 35% 16%;
+    --sidebar-accent-foreground: 217 27% 94%;
+    --sidebar-border: 217 20% 16%;
+    --sidebar-ring: 167 69% 52%;
+
+    --accent-color: 167 69% 52%;
+    --tooltip: 217 27% 94%;
+    --tooltip-foreground: 220 23% 5%;
+    --heatmap-color: #2ED9B4;
+    --heatmap-empty: hsl(216 24% 8% / 0.6);
+    --shadow-card: 0 1px 0 rgba(236, 239, 244, 0.03) inset, 0 8px 30px -18px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-ui);
+    font-feature-settings: "cv05" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+*[data-tauri-drag-region] {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+[data-tauri-no-drag],
+[data-tauri-drag-region] .no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: hsl(var(--border));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Glow Card V2 — aurora effect driven by CSS variables */
+.glow-card-aurora {
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    var(--g2-glow-strong) 0%,
+    var(--g2-glow-mid) 35%,
+    transparent 70%
+  );
+}
+.glow-card-edge {
+  background: radial-gradient(
+    ellipse at center,
+    var(--g2-glow-edge) 0%,
+    transparent 70%
+  );
+}
+
+/* Magic UI ShineBorder */
+@keyframes shine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-shine-border] {
+    animation: none !important;
+  }
+}
+
+/* Magic UI animated-gradient-text (globals.css / @theme preset equivalent) */
+@keyframes gradient {
+  to {
+    background-position: var(--bg-size, 300%) 0;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient {
+    animation: none !important;
+  }
+}
+
+/* Toast auto-dismiss progress (duration from --toast-duration on root) */
+@keyframes toast-dismiss-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-dismiss-progress {
+  transform-origin: left center;
+  animation: toast-dismiss-progress var(--toast-duration, 3000ms) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-dismiss-progress {
+    animation: none;
+    opacity: 0.35;
+    transform: scaleX(0.35);
+  }
+}
+
+/* Toast enter / exit — smooth upward motion (replaces tailwindcss-animate slide) */
+@keyframes toast-surface-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toast-surface-exit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.985);
+  }
+}
+
+@keyframes toast-surface-enter-reduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-surface-exit-reduced {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Voice capsule bar — Type4Me FloatingBarView / FloatingBarController timings:
+   panel show: 0.3s easeOut, hide: 0.25s easeIn; bar transition springSnappy + scale(0.92)+opacity, removal: opacity */
+.voice-capsule {
+  /* TF.recording (dark) — RecordingDot & Preparing trim */
+  --tf-recording: 222 97 77;
+  /* TF.success (dark) — done border */
+  --tf-success: 107 179 107;
+  position: relative;
+  border-radius: 9999px;
+  overflow: hidden;
+  /* TF bar shadow: SwiftUI shadow radius=5 ≈ CSS blur 10px */
+  box-shadow: 0 0 10px rgba(20, 20, 20, 0.5);
+}
+
+.voice-capsule-wrapper[data-visible="entering"] {
+  animation: voice-capsule-enter 300ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+.voice-capsule-wrapper[data-visible="exiting"] {
+  /* Match NSPanel hide: 0.25s easeIn, removal: opacity only */
+  animation: voice-capsule-exit 250ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes voice-capsule-enter {
+  from {
+    opacity: 0;
+    /* insertion: .scale(0.92).combined(with: .opacity) */
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes voice-capsule-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* RecordingDot outer: easeInOut 1.2s repeat alternate (10→24 in 24pt) */
+@keyframes voice-outer-pulse {
+  from {
+    transform: scale(0.42);
+    opacity: 0.25;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* RecordingDot inner stroke: 0.8s easeInOut, delay 0.12s, repeat alternate; 12↔18 in 24 frame */
+@keyframes voice-inner-pulse {
+  from {
+    transform: scale(0.67);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+}
+
+/* Type4Me: withAnimation(.easeInOut(duration:2.0).repeatForever(autoreverses:true))
+   → 真实周期 4s (2s 正向 + 2s 反向)。 */
+@keyframes voice-breathe-border {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@keyframes voice-done-border {
+  0% {
+    border-color: rgb(var(--tf-success) / 0.3);
+  }
+  100% {
+    border-color: rgb(var(--tf-success) / 0.08);
+  }
+}
+
+/* ----------------------------------------------------------------------
+ * Phase content cross-fade transitions
+ *
+ * Type4Me FloatingBarView 每个 phase content 在 switch-case 里挂的
+ * .transition(.asymmetric(insertion:..., removal:...))，配合外层
+ * .animation(TF.springSnappy, value: state.barPhase) 自动驱动 spring 时长。
+ *
+ * springSnappy ≈ response 0.35, damping 0.8 — 用 cubic-bezier 近似 350ms。
+ * ----------------------------------------------------------------------- */
+/* SwiftUI .spring(response: 0.35, damping: 0.8) 等效 bezier：略带 overshoot 的弹性曲线 */
+.voice-phase-enter-preparing {
+  animation: voice-phase-in-92 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+.voice-phase-enter-recording {
+  animation: voice-phase-in-opacity 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+.voice-phase-enter-processing {
+  animation: voice-phase-in-85 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+.voice-phase-enter-done {
+  animation: voice-phase-in-85 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+.voice-phase-enter-error {
+  animation: voice-phase-in-90 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+
+.voice-phase-exit-preparing,
+.voice-phase-exit-done {
+  animation: voice-phase-out-opacity 450ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.voice-phase-exit-recording {
+  animation: voice-phase-out-recording 450ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.voice-phase-exit-processing {
+  animation: voice-phase-out-90 450ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.voice-phase-exit-error {
+  animation: voice-phase-out-opacity 450ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes voice-phase-in-opacity {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes voice-phase-in-92 {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes voice-phase-in-85 {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes voice-phase-in-90 {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes voice-phase-out-opacity {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes voice-phase-out-recording {
+  /* removal: .scale(0.9, anchor: .leading).combined(with: .opacity) */
+  from { opacity: 1; transform: scale(1); transform-origin: left center; }
+  to { opacity: 0; transform: scale(0.9); transform-origin: left center; }
+}
+@keyframes voice-phase-out-90 {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}
+
+/* Background layer cross-fade (AudioRipple / ProcessingProgress
+   `.transition(.opacity)` driven by springSnappy). */
+.voice-bg-fade-enter {
+  animation: voice-phase-in-opacity 450ms cubic-bezier(0.32, 1.35, 0.45, 1) both;
+}
+.voice-bg-fade-exit {
+  animation: voice-phase-out-opacity 450ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+.toast-surface-motion[data-state="open"] {
+  animation: toast-surface-enter 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast-surface-motion[data-state="closed"] {
+  animation: toast-surface-exit 380ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-surface-motion[data-state="open"] {
+    animation: toast-surface-enter-reduced 220ms ease-out both;
+  }
+
+  .toast-surface-motion[data-state="closed"] {
+    animation: toast-surface-exit-reduced 200ms ease-out forwards;
+  }
+}

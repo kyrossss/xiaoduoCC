@@ -1,0 +1,20 @@
+{
+  "name": "xiaoduo-image-gen",
+  "version": "1.0.0",
+  "description": "Generate images through a locally configured image API endpoint with interactive quality/ratio selection and batch support.",
+  "author": {
+    "name": "Xiaoduo CC"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "小哆CC Image Gen",
+    "shortDescription": "AI image generation with batch mode, quality & ratio selection.",
+    "longDescription": "Generate high-quality images using the configured image API endpoint. Defaults point to the OpenAI Images API; endpoint and model can be changed in local config.",
+    "developerName": "Xiaoduo CC",
+    "category": "Productivity",
+    "capabilities": ["Write"],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": "I want to generate some images"
+  }
+}
