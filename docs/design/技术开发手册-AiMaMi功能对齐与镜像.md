@@ -1,8 +1,8 @@
 # 小哆CC 技术开发手册 —— 与 AiMaMi 原版功能对齐 & 镜像状态全量核查
 
 > 版本：2026-07-04（本轮核查）
-> 对比对象：`AiMaMi`（`/Users/kyros/Desktop/coze/xiaoduo CC/AiMaMi`，upstream `borawong/AiMaMi` 本地克隆，保持不动作对照基线）
-> 我方：`xiaoduo-cc`（`/Users/kyros/Desktop/coze/xiaoduo CC/xiaoduo-cc`）
+> 对比对象：`AiMaMi`（`/Users/kyros/Desktop/codx/xiaoduo CC/AiMaMi`，upstream `borawong/AiMaMi` 本地克隆，保持不动作对照基线）
+> 我方：`xiaoduo-cc`（`/Users/kyros/Desktop/codx/xiaoduo CC/xiaoduo-cc`）
 > 方法：逐文件/逐函数/逐命令直接源码比对（非概述），所有结论均基于本轮实际 `diff`/`grep`/`wc` 命令输出，非推测。
 
 ---
